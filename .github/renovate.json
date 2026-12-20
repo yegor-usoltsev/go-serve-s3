@@ -4,24 +4,7 @@
     "github>yegor-usoltsev/renovate-config",
     ":reviewer(yegor-usoltsev)"
   ],
-  "postUpdateOptions": [
-    "gomodTidy",
-    "gomodUpdateImportPaths",
-    "gomodMassage"
-  ],
   "customManagers": [
-    {
-      "customType": "regex",
-      "description": "Update Go version",
-      "managerFilePatterns": [
-        "/(^|/)go\\.mod$/"
-      ],
-      "matchStrings": [
-        "\\sgo (?<currentValue>.+?)\\s"
-      ],
-      "datasourceTemplate": "golang-version",
-      "depNameTemplate": "go"
-    },
     {
       "customType": "regex",
       "description": "Update Silo test image",
