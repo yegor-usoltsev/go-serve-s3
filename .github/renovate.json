@@ -1,13 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    "group:all",
-    ":enablePreCommit",
+    "github>yegor-usoltsev/renovate-config",
     ":reviewer(yegor-usoltsev)"
-  ],
-  "schedule": [
-    "on the 10th day of the month"
   ],
   "postUpdateOptions": [
     "gomodTidy",
