@@ -18,10 +18,8 @@ jobs:
         with:
           go-version-file: go.mod
       - run: go test -v -race -timeout=100s -covermode=atomic -coverprofile=coverage.txt ./...
+      - run: go tool cover -func=coverage.txt | tail -n 1 >>"$GITHUB_STEP_SUMMARY"
       - uses: j178/prek-action@v3.1.3
       - uses: goreleaser/goreleaser-action@v7
         with:
           args: check
-      - uses: codecov/codecov-action@v7
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
